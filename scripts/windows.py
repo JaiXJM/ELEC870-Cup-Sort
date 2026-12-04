@@ -1,27 +1,52 @@
-from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QHBoxLayout, QWidget
-from scripts.views import PlaceholderView, WebcamView
+from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QStyle, QHBoxLayout, QWidget, QPushButton
+from scripts.views import PlaceholderView, WebcamView, WebcamSelectorView
 
-class CSMainWindow(QMainWindow):
+class CupSortMainWindow(QMainWindow):
     def __init__(self, ApplicationTitle: str="", width:int = 640, height:int = 480):
         super().__init__()
         self.setWindowTitle(ApplicationTitle)
         self.width = width
         self.height = height
         self.resize(width, height)
+        widget = QWidget()
 
-        v_div = QVBoxLayout()
+        # Setup layouts
+        v_div_r = QVBoxLayout()
+        v_div_l = QVBoxLayout()
         h_div = QHBoxLayout()
+        refresh_div = QHBoxLayout()
 
+        # Setup Widgets
         image_view = WebcamView(0)
+        image_menu = WebcamSelectorView(0)
+        image_refresh = QPushButton()
+        image_refresh.setIcon(
+            widget.style().standardIcon(
+                QStyle.StandardPixmap.SP_BrowserReload
+            )
+        )
+
         control_1 = PlaceholderView("CONTROL_1")
         control_2 = PlaceholderView("CONTROL_2")
 
-        v_div.addWidget(control_1)
-        v_div.addWidget(control_2)
-        h_div.addWidget(image_view)
-        h_div.addLayout(v_div)
+        # Connect signals & slots
+        image_menu.currentIndexChanged.connect(image_view.change_capture)
+        image_refresh.clicked.connect(image_menu.refresh) #TODO: Fix this. causes segfault atm.
 
-        widget = QWidget()
+        # Set up layouts
+        refresh_div.addWidget(image_refresh)
+        refresh_div.addWidget(image_menu)
+
+        v_div_r.addWidget(control_1)
+        v_div_r.addWidget(control_2)
+
+        v_div_l.addWidget(image_view)
+        v_div_l.addLayout(refresh_div)
+
+        h_div.addLayout(v_div_l)
+        h_div.addLayout(v_div_r)
+
+        # Finalize main widget
         widget.setLayout(h_div)
         self.setCentralWidget(widget)
         pass

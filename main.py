@@ -9,7 +9,7 @@ if not GUI_ONLY:
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QApplication, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout
 # Other Files
-from scripts.windows import CSMainWindow
+from scripts.windows import CupSortMainWindow
 
 ################## Config ################## 
 # Application Compile-Time Settings
@@ -24,24 +24,14 @@ L2_PIN = 20 # Second Intermediate
 L3_PIN = 21 # Third Intermediate
 EE_PIN = 22 # End Effector
 
-################## Servo Setup ################## 
-# Servo Setup
-if not GUI_ONLY:
-    createServo  = lambda pin: AngularServo(
-        pin,
-        min_angle = 0,
-        max_angle = 180
-    )
 
-    base_servo = createServo(BASE_PIN)
-    l1_servo = createServo(L1_PIN)
-    l2_servo = createServo(L2_PIN)
-    l3_servo = createServo(L3_PIN)
-    ee_servo = createServo(EE_PIN)
 
 ################## Application ################## 
 # Application Startup
 application = QApplication(sys.argv)
-window = CSMainWindow()
+window = CupSortMainWindow(ApplicationTitle=APPLICATION_TITLE, 
+                      width=MAX_WIDTH, 
+                      height=MAX_HEIGHT
+                      )
 window.show()
 application.exec()

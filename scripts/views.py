@@ -1,6 +1,6 @@
 from PySide6.QtCore import Qt, QTimer, Slot
 from PySide6.QtGui import QPixmap, QPainter, QPen, QImage, QColorConstants, QFont
-from PySide6.QtWidgets import QLabel
+from PySide6.QtWidgets import QLabel, QComboBox
 import numpy as np
 import cv2
 
@@ -14,6 +14,7 @@ TIMER_INTERVAL_MS = 33
 # 50 FPS = 20 ms
 # 60 FPS = ~16 ms
 # 200 FPS = 5 ms
+CHECKED_CAMERAS = 10
 
 class PlaceholderView(QLabel):
     def __init__(self, text):
@@ -72,3 +73,26 @@ class WebcamView(QLabel):
     def change_capture(self, id:int):
         self.capture.release()
         self.capture = cv2.VideoCapture(id)
+
+class WebcamSelectorView(QComboBox):
+    def __init__(self, default_webcam_id:int=0):
+        super().__init__()
+        self.refresh()
+
+    @Slot()
+    def refresh(self):
+        self.clear()
+        for idx in range(CHECKED_CAMERAS):
+            capture = cv2.VideoCapture(idx)
+            if capture.isOpened():
+                ret, _ = capture.read()
+                if ret:
+                    self.addItem(f"{idx}: Ready")
+                else:
+                    self.addItem(f"{idx}: Connection Error")
+                capture.release()
+            else:
+                self.addItem(f"{idx}: No Camera Connected")
+
+
+
