@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QStyle, QHBoxLayout, QWidget, QPushButton
 from scripts.views import PlaceholderView, WebcamView, WebcamSelectorView
+from scripts.robot import ServoControlPanel
 
 class CupSortMainWindow(QMainWindow):
     def __init__(self, ApplicationTitle: str="", width:int = 640, height:int = 480):
@@ -26,8 +27,11 @@ class CupSortMainWindow(QMainWindow):
             )
         )
 
-        control_1 = PlaceholderView("CONTROL_1")
-        control_2 = PlaceholderView("CONTROL_2")
+        control_1 = ServoControlPanel(17, "Robot Base")
+        control_2 = ServoControlPanel(12, "Robot Link 1")
+        control_3 = ServoControlPanel(13, "Robot Link 2")
+        control_4 = ServoControlPanel(18, "Robot Link 3")
+        control_5 = ServoControlPanel(19, "Robot End Effector")
 
         # Connect signals & slots
         image_menu.currentIndexChanged.connect(image_view.change_capture)
@@ -39,6 +43,9 @@ class CupSortMainWindow(QMainWindow):
 
         v_div_r.addWidget(control_1)
         v_div_r.addWidget(control_2)
+        v_div_r.addWidget(control_3)
+        v_div_r.addWidget(control_4)
+        v_div_r.addWidget(control_5)
 
         v_div_l.addWidget(image_view)
         v_div_l.addLayout(refresh_div)
