@@ -3,9 +3,9 @@ from scripts.views import PlaceholderView, WebcamView, WebcamSelectorView
 from scripts.robot import ServoControlPanel
 
 class CupSortMainWindow(QMainWindow):
-    def __init__(self, ApplicationTitle: str="", width:int = 640, height:int = 480):
+    def __init__(self, application_title: str="", width:int = 640, height:int = 480):
         super().__init__()
-        self.setWindowTitle(ApplicationTitle)
+        self.setWindowTitle(application_title)
         self.width = width
         self.height = height
         self.resize(width, height)
@@ -26,6 +26,7 @@ class CupSortMainWindow(QMainWindow):
                 QStyle.StandardPixmap.SP_BrowserReload
             )
         )
+        image_refresh.setFixedWidth(2*image_refresh.iconSize().width())
 
         control_1 = ServoControlPanel(17, "Robot Base")
         control_2 = ServoControlPanel(12, "Robot Link 1")
@@ -57,4 +58,12 @@ class CupSortMainWindow(QMainWindow):
         widget.setLayout(h_div)
         self.setCentralWidget(widget)
         pass
+pass
+
+class CupSortFeedbackWindow(QWidget):
+    def __init__(self, application_title:str):
+        super().__init__()
+        self.setWindowTitle(application_title)
+        
+    pass
 pass

@@ -77,11 +77,9 @@ class WebcamView(QLabel):
 class WebcamSelectorView(QComboBox):
     def __init__(self, default_webcam_id:int=0):
         super().__init__()
-        self.refresh()
+        self.intialize()
 
-    @Slot()
-    def refresh(self):
-        self.clear()
+    def intialize(self):
         for idx in range(CHECKED_CAMERAS):
             capture = cv2.VideoCapture(idx)
             if capture.isOpened():
@@ -93,6 +91,19 @@ class WebcamSelectorView(QComboBox):
                 capture.release()
             else:
                 self.addItem(f"{idx}: No Camera Connected")
+    @Slot()
+    def refresh(self):
+        for idx in range(CHECKED_CAMERAS):
+            capture = cv2.VideoCapture(idx)
+            if capture.isOpened():
+                ret, _ = capture.read()
+                if ret:
+                    self.setItemText(idx, f"{idx}: Ready")
+                else:
+                    self.setItemText(idx, f"{idx}: Connection Error")
+                capture.release()
+            else:
+                self.setItemText(idx, f"{idx}: No Camera Connected")
 
 
 

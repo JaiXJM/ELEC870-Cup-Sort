@@ -1,15 +1,11 @@
 ################## Imports ################## 
-GUI_ONLY = True
 import sys
-# Servo Control
-if not GUI_ONLY:
-    from gpiozero import AngularServo
 
 # Application 
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QApplication, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout
 # Other Files
-from scripts.windows import CupSortMainWindow
+from scripts.windows import CupSortMainWindow, CupSortFeedbackWindow
 
 ################## Config ################## 
 # Application Compile-Time Settings
@@ -29,9 +25,11 @@ EE_PIN = 22 # End Effector
 ################## Application ################## 
 # Application Startup
 application = QApplication(sys.argv)
-window = CupSortMainWindow(ApplicationTitle=APPLICATION_TITLE, 
+main_window = CupSortMainWindow(application_title=APPLICATION_TITLE+" - Monitor View", 
                       width=MAX_WIDTH, 
                       height=MAX_HEIGHT
                       )
-window.show()
+main_window.show()
+user_window = CupSortFeedbackWindow(application_title=APPLICATION_TITLE+" - User View")
+user_window.show()
 application.exec()
