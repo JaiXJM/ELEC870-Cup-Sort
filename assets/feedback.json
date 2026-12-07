@@ -1,8 +1,33 @@
 [
     {
-        "name" : "10% Confidence, Higher",
-        "audiofile" : "test_recording.m4a",
-        "text" : "Heavier, 10%",
+        "name" : "10% Confidence, Heavier",
+        "audiofile" : "test_recording_1.m4a",
+        "text" : "Heavier",
         "percent": 10
+    },{
+        "name" : "20% Confidence, Heavier",
+        "audiofile" : "test_recording_1.m4a",
+        "text" : "Heavier",
+        "percent": 20
+    },{
+        "name" : "30% Confidence, Heavier",
+        "audiofile" : "test_recording_1.m4a",
+        "text" : "Heavier",
+        "percent": 30
+    },{
+        "name" : "40% Confidence, Heavier",
+        "audiofile" : "test_recording_1.m4a",
+        "text" : "Heavier",
+        "percent": 40
+    },{
+        "name" : "50% Confidence, Heavier",
+        "audiofile" : "test_recording_1.m4a",
+        "text" : "Heavier",
+        "percent": 50
+    },{
+        "name" : "60% Confidence, Heavier",
+        "audiofile" : "test_recording_1.m4a",
+        "text" : "Heavier",
+        "percent": 60
     }
 ]

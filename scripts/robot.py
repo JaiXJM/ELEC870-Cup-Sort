@@ -123,11 +123,21 @@ class CupSortFeedbackWindow(QWidget):
         super().__init__()
         self.setWindowTitle(application_title)
         self.label = QLabel("")
+
+        font = self.label.font()
+        font.setPointSize(40)
+        self.label.setFont(font)
+
         self.progressbar = QProgressBar()
         # self.progressbar.
         self.layout = QVBoxLayout()
+        layout_h = QHBoxLayout()
         self.layout.addWidget(self.label)
-        self.layout.addWidget(self.progressbar)
+        c_label = QLabel("Confidence:")
+        c_label.adjustSize()
+        layout_h.addWidget(c_label)
+        layout_h.addWidget(self.progressbar)
+        self.layout.addLayout(layout_h)
 
         self.setLayout(self.layout)
 
