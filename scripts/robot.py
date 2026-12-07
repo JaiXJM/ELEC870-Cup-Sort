@@ -5,9 +5,10 @@ except ImportError:
         def __init__(self, pin:int, min_angle, max_angle, initial_angle, min_pulse_width, max_pulse_width):
             self.angle = initial_angle
 
-from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QWidget, QSpinBox, QLabel, QPushButton, QComboBox
+from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QWidget, QSpinBox, QLabel, QPushButton, QComboBox, QProgressBar
 from PySide6.QtCore import Slot
 import json
+from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 
 BUTTON_PADDING = 12
 
@@ -62,12 +63,80 @@ class ServoSpinBox(QSpinBox):
     def subTen(self):
         self.adjustValue(-10)
 
-class FeedbackSelectorView(QComboBox):
-    def __init__(self, json_path:str):
+class FeedbackSelector(QWidget):
+    def __init__(self, json_path:str, application_title:str):
         super().__init__()
+
+        self.combo_box = QComboBox()
+        self.audio_button = QPushButton("Play Audio")
+        self.stop_button = QPushButton("Stop")
+        self.text_button = QPushButton("Display Text")
+        self.clear_button = QPushButton("Clear")
+
         with open(json_path, "r", encoding="utf-8") as file:
             self.data = json.load(file)
-        
+
+        for index in self.data:
+            self.combo_box.addItem(index["name"])
+
+        self.user_window = CupSortFeedbackWindow(application_title=application_title+" - User View")
+        self.user_window.show()
+
+        self.layout = QVBoxLayout()
+        self.layout.addWidget(QLabel("Feedback Control"))
+        self.layout.addWidget(self.combo_box)
+        self.nested_layout = QHBoxLayout()
+        self.nested_layout.addWidget(self.audio_button)
+        self.nested_layout.addWidget(self.stop_button)
+        self.nested_layout.addWidget(self.text_button)
+        self.nested_layout.addWidget(self.clear_button)
+        self.layout.addLayout(self.nested_layout)
+
+        self.player = QMediaPlayer()
+        self.audio_output = QAudioOutput()
+        self.player.setAudioOutput(self.audio_output)
+
+        self.audio_output.setVolume(0.8)
+
+        self.audio_button.clicked.connect(self.player.play)
+        self.audio_button.clicked.connect(self.player.stop)
+        self.text_button.clicked.connect(self.onVisualButton)
+        self.clear_button.clicked.connect(self.onClearButton)
+
+        self.setLayout(self.layout)
+
+
+    @Slot()
+    def onVisualButton(self):
+        self.user_window.updateDisplay(self.data[self.combo_box.currentIndex()]["text"],
+                                       self.data[self.combo_box.currentIndex()]["percent"])
         pass
 
-    pass
+    @Slot()
+    def onClearButton(self):
+        self.user_window.resetDisplay()
+        pass
+
+
+class CupSortFeedbackWindow(QWidget):
+    def __init__(self, application_title:str):
+        super().__init__()
+        self.setWindowTitle(application_title)
+        self.label = QLabel("")
+        self.progressbar = QProgressBar()
+        # self.progressbar.
+        self.layout = QVBoxLayout()
+        self.layout.addWidget(self.label)
+        self.layout.addWidget(self.progressbar)
+
+        self.setLayout(self.layout)
+
+    def updateDisplay(self, label:str, num:int):
+        print(label)
+        print(num)
+        self.label.setText(label)
+        self.progressbar.setValue(num)
+
+    def resetDisplay(self):
+        self.label.setText("")
+        self.progressbar.setValue(0)

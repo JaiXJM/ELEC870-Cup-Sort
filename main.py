@@ -5,7 +5,7 @@ import sys
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QApplication, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout
 # Other Files
-from scripts.windows import CupSortMainWindow, CupSortFeedbackWindow
+from scripts.windows import CupSortMainWindow
 
 ################## Config ################## 
 # Application Compile-Time Settings
@@ -30,6 +30,4 @@ main_window = CupSortMainWindow(application_title=APPLICATION_TITLE+" - Monitor 
                       height=MAX_HEIGHT
                       )
 main_window.show()
-user_window = CupSortFeedbackWindow(application_title=APPLICATION_TITLE+" - User View")
-user_window.show()
 application.exec()
