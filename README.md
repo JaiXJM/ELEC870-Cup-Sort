@@ -27,6 +27,7 @@ For the electrical assembly, power the servos off their separate power supply an
 - Link 1 to GPIO12
 - Link 2 to GPIO13
 - End Effector to GPIO19
+  
 [A simple wiring diagram is available here.](https://drive.google.com/file/d/1AsrXXFBWdz0sbaHP1AkcQTsxBnES6dWE/view?usp=sharing)
 
 
