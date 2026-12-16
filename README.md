@@ -1,6 +1,6 @@
 # Cup Sort Experiment
 
-Prepared for ELEC 870: Human Robot Interaction @ Queen's University \\
+Prepared for ELEC 870: Human Robot Interaction @ Queen's University \
 By Jai Moraes
 
 ## Robot Details and Assembly
@@ -19,9 +19,9 @@ You will need:
 - Wires & Tools
 
 
-[You can find files for the corresponding robot linkages here.](https://cad.onshape.com/documents/d609303a984ce1452c40e397/w/fbd14b64c65eb67a07b2fec5/e/b9dde51b47bbabe5323c32e7?renderMode=0&uiState=6b21e4a62921940766df18a2)\\
-Gaps in the assembly indicate where you need to place the servo mounting hardware.\\ 
-Use the provided machine screw to fix the plastic mounting hardware, and use the silver screws to attach to the holes in the printed parts. \\
+[You can find files for the corresponding robot linkages here.](https://cad.onshape.com/documents/d609303a984ce1452c40e397/w/fbd14b64c65eb67a07b2fec5/e/b9dde51b47bbabe5323c32e7?renderMode=0&uiState=6b21e4a62921940766df18a2)\
+Gaps in the assembly indicate where you need to place the servo mounting hardware.\
+Use the provided machine screw to fix the plastic mounting hardware, and use the silver screws to attach to the holes in the printed parts. \
 For the first linkage servo, attach its holder to the base servo before putting the linkage servo on.
 
 For the electrical assembly, power the servos off their separate power supply and attach their ground to that of the pi's. Connect the control pins as follows:
